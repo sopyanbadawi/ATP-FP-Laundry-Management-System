@@ -97,4 +97,10 @@ Agar tidak terjadi *merge conflict* saat mengerjakan fitur secara bersamaan, kod
 ## Alur Status Data
 - **Alur Normal:** `PENDING` ➔ *(FR06: Enqueue)* ➔ `QUEUED` ➔ *(FR07: Process + Push)* ➔ `COMPLETED`
 - **Alur Undo:** `COMPLETED` ➔ *(FR10: Pop + Enqueue)* ➔ `QUEUED`
-```[cite: 1, 2, 4]
+
+## Cara Menjalankan Program di Local
+
+Pastikan compiler `g++` sudah terinstal, lalu jalankan perintah berikut pada terminal di direktori utama project:
+
+```bash
+g++ main.cpp linked_list.cpp queue_stack.cpp algo.cpp -o laundry && ./laundry
