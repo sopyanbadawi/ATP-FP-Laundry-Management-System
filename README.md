@@ -16,7 +16,7 @@ Pembagian dilakukan secara merata lintas minggu agar seluruh anggota memiliki po
 
 | Kode / Menu | Functional Requirement | Materi | PIC | Target | Branch |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Setup** | Struct Ticket, Node Linked List, Struct Queue & Stack (`types.h`) | Setup | **Dawi** | Minggu 1 | `feat/dawi-setup-fr01-02` |
+| **Setup** | Struct Ticket, Node Linked List, Struct Queue & Stack | Setup | **Dawi** | Minggu 1 | `feat/dawi-setup-fr01-02` |
 | **FR01 / 1** | Menambahkan tiket baru (`PENDING` & validasi ID unik). | Linked List | **Dawi** | Minggu 1 | `feat/dawi-setup-fr01-02` |
 | **FR02 / 2** | Menampilkan seluruh tiket. | Linked List | **Dawi** | Minggu 1 | `feat/dawi-setup-fr01-02` |
 | **FR03 / 3** | Mengubah tiket berstatus `PENDING`. | Linked List | **Banu** | Minggu 1 | `feat/banu-fr03-06` |
@@ -53,7 +53,6 @@ Sesuai ketentuan umum, berikut pembagian analisis *Time* dan *Auxiliary Space Co
 
 ### 1. Struktur File Modular (Wajib Dipatuhi)
 Agar tidak terjadi *merge conflict* saat mengerjakan fitur secara bersamaan, kode dipisah berdasarkan modul berikut:
-* `types.h` : Deklarasi `struct Ticket`, `struct Node`, `struct Queue`, `struct Stack`, dan seluruh *function prototype*.
 * `linked_list.cpp` : Implementasi fungsi FR01–FR05 & helper Linked List.
 * `queue_stack.cpp` : Implementasi operasi dasar `enqueue`, `dequeue`, `push`, `pop`, serta FR06–FR10.
 * `algo.cpp` : Implementasi Sorting (FR11–FR12) dan Rekursi (FR13–FR14).
@@ -82,10 +81,10 @@ Agar tidak terjadi *merge conflict* saat mengerjakan fitur secara bersamaan, kod
 ## Timeline Eksekusi Mingguan
 
 * **Hari 1 (Sinkronisasi Kontrak Kode):**
-  * Dawi membuat kerangka `types.h` dan `main.cpp` (menu kosong) lalu merge ke `main`.
+  * Dawi membuat kerangka `main.cpp` (menu kosong) lalu merge ke `main`.
   * Banu, Mikail, dan La Ode melakukan `git pull` dan membuat branch Minggu 1 masing-masing.
 * **Hari 2–5 (Pengerjaan Paralel FR01–FR07):**
-  * Setiap anggota mengimplementasikan fungsi bagiannya menggunakan *function prototype* dari `types.h`.
+  * Setiap anggota mengimplementasikan fungsi bagiannya menggunakan *function prototype*
   * Gunakan data *hardcode* sementara saat pengetesan lokal jika fungsi anggota lain belum di-merge.
 * **Hari 6–7 (Integrasi & Testing Minggu 1):**
   * Seluruh branch Minggu 1 di-merge ke `main`.
