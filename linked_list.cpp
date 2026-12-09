@@ -120,7 +120,51 @@ void ubahLaundryPending(Node* head) {
 }
 
 void hapusLaundryPending(Node*& head) {
-    cout << "Belum diimplementasikan (FR04 - Mikail)" << endl;
+    cout << "\n=== Hapus Transaksi Laundry ===" << endl;
+    if (head == NULL) {
+        cout << "Data transaksi masih kosong." << endl;
+        return;
+    }
+
+    int id;
+    while (true) {
+        cout << "Masukkan Laundry ID yang ingin dihapus: ";
+        if (cin >> id && id > 0) {
+            cin.ignore(1000, '\n');
+            break;
+        }
+        cout << "ID harus angka positif!" << endl;
+        cin.clear();
+        cin.ignore(1000, '\n');
+    }
+
+    Node* curr = head;
+    Node* prev = NULL;
+
+    while (curr != NULL && curr->data.id != id) {
+        prev = curr;
+        curr = curr->next;
+    }
+
+    if (curr == NULL) {
+        cout << "Transaksi dengan ID " << id << " tidak ditemukan." << endl;
+        return;
+    }
+
+    if (curr->data.status != "PENDING") {
+        cout << "Gagal! Transaksi dengan ID " << id << " berstatus "
+             << curr->data.status << ". Hanya transaksi PENDING yang dapat dihapus." << endl;
+        return;
+    }
+
+    if (prev == NULL) {
+        head = curr->next;
+    } else {
+        prev->next = curr->next;
+    }
+
+    delete curr;
+    cout << "Transaksi dengan ID " << id << " berhasil dihapus." << endl;
 }
 
 void menuCariLaundry(Node* head) {
