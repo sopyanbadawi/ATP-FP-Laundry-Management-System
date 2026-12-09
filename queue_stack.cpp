@@ -47,7 +47,13 @@ bool isQueueFull(const Queue& q) {
 }
 
 bool enqueue(Queue& q, int id) {
-    return false;
+    if (isQueueFull(q)) {
+        return false;
+    }
+    q.rear = (q.rear + 1) % MAX;
+    q.data[q.rear] = id;
+    q.count++;
+    return true;
 }
 
 bool dequeue(Queue& q, int& id) {
