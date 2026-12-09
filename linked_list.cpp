@@ -124,5 +124,43 @@ void hapusLaundryPending(Node*& head) {
 }
 
 void menuCariLaundry(Node* head) {
-    cout << "Belum diimplementasikan (FR05 - La Ode)" << endl;
+    int cariID;
+
+    cout << "\n=== Cari Transaksi Laundry ===" << endl;
+
+    if (head == NULL) {
+        cout << "Data transaksi masih kosong." << endl;
+        return;
+    }
+
+    cout << "Masukkan Laundry ID: ";
+
+    if (!(cin >> cariID)) {
+        cout << "Input ID harus berupa angka!" << endl;
+        cin.clear();
+        cin.ignore(1000, '\n');
+        return;
+    }
+
+    Node* curr = head;
+
+    while (curr != NULL) {
+        if (curr->data.id == cariID) {
+            cout << "\nTransaksi ditemukan!" << endl;
+            cout << "Laundry ID     : " << curr->data.id << endl;
+            cout << "Nama Pelanggan : " << curr->data.nama << endl;
+            cout << "Jenis Layanan  : " << curr->data.layanan << endl;
+            cout << "Berat          : " << curr->data.berat << " kg" << endl;
+            cout << "Harga per Kg   : Rp " << curr->data.hargaPerKg << endl;
+            cout << "Total Harga    : Rp " << curr->data.totalHarga << endl;
+            cout << "Status         : " << curr->data.status << endl;
+            cout << "-------------------------------" << endl;
+            return;
+        }
+
+        curr = curr->next;
+    }
+
+    cout << "Transaksi dengan ID " << cariID
+         << " tidak ditemukan." << endl;
 }
