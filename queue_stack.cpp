@@ -90,7 +90,45 @@ bool pop(Stack& s, int& id) {
 }
 
 void masukAntrean(Node* head, Queue& q) {
-    cout << "Belum diimplementasikan (FR06 - Banu)" << endl;
+    if (head == NULL) {
+        cout << "Belum ada data transaksi." << endl;
+        return;
+    }
+
+    int idCari;
+    cout << "Masukkan ID Transaksi yang ingin dimasukkan ke antrean: ";
+    cin >> idCari;
+
+    Node* curr = head;
+    bool ditemukan = false;
+
+    while (curr != NULL) {
+        if (curr->data.id == idCari) {
+            ditemukan = true;
+            break;
+        }
+        curr = curr->next;
+    }
+
+    if (!ditemukan) {
+        cout << "Transaksi dengan ID " << idCari << " tidak ditemukan." << endl;
+        return;
+    }
+
+    if (curr->data.status == "QUEUED") {
+        cout << "Transaksi ini sudah ada di dalam antrean." << endl;
+        return;
+    } else if (curr->data.status == "COMPLETED") {
+        cout << "Transaksi ini sudah selesai diproses." << endl;
+        return;
+    }
+
+    if (enqueue(q, idCari)) {
+        curr->data.status = "QUEUED";
+        cout << "Transaksi ID " << idCari << " berhasil masuk antrean." << endl;
+    } else {
+        cout << "Gagal! Antrean penuh." << endl;
+    }
 }
 
 void prosesLaundry(Node* head, Queue& q, Stack& s) {
