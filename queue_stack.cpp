@@ -51,7 +51,17 @@ bool enqueue(Queue& q, int id) {
 }
 
 bool dequeue(Queue& q, int& id) {
-    return false;
+    if (isQueueEmpty(q)) {
+        return false;
+    }
+    id = q.data[q.front];
+    q.front = (q.front + 1) % MAX;
+    q.count--;
+    if (q.count == 0) {
+        q.front = 0;
+        q.rear = -1;
+    }
+    return true;
 }
 
 void initStack(Stack& s) {
@@ -67,7 +77,12 @@ bool isStackFull(const Stack& s) {
 }
 
 bool push(Stack& s, int id) {
-    return false;
+    if (isStackFull(s)) {
+        return false;
+    }
+    s.top++;
+    s.data[s.top] = id;
+    return true;
 }
 
 bool pop(Stack& s, int& id) {
@@ -79,7 +94,48 @@ void masukAntrean(Node* head, Queue& q) {
 }
 
 void prosesLaundry(Node* head, Queue& q, Stack& s) {
-    cout << "Belum diimplementasikan (FR07 - Mikail)" << endl;
+    cout << "\n=== Proses Transaksi Laundry ===" << endl;
+    if (isQueueEmpty(q)) {
+        cout << "Antrean masih kosong. Tidak ada transaksi untuk diproses." << endl;
+        return;
+    }
+
+    if (isStackFull(s)) {
+        cout << "Gagal! Riwayat penyelesaian (stack) sudah penuh. Transaksi tidak diproses." << endl;
+        return;
+    }
+
+    int frontId = q.data[q.front];
+    Node* curr = head;
+    while (curr != NULL && curr->data.id != frontId) {
+        curr = curr->next;
+    }
+
+    if (curr == NULL) {
+        cout << "Gagal! Data transaksi dengan ID " << frontId << " tidak ditemukan di daftar." << endl;
+        return;
+    }
+
+    int idDiproses;
+    if (!dequeue(q, idDiproses)) {
+        cout << "Gagal mengambil transaksi dari antrean." << endl;
+        return;
+    }
+
+    if (!push(s, idDiproses)) {
+        cout << "Gagal menyimpan transaksi ke riwayat." << endl;
+        return;
+    }
+
+    curr->data.status = "COMPLETED";
+
+    cout << "Transaksi berhasil diproses dan selesai!" << endl;
+    cout << "Laundry ID     : " << curr->data.id << endl;
+    cout << "Nama Pelanggan : " << curr->data.nama << endl;
+    cout << "Jenis Layanan  : " << curr->data.layanan << endl;
+    cout << "Berat          : " << curr->data.berat << " kg" << endl;
+    cout << "Total Harga    : Rp " << curr->data.totalHarga << endl;
+    cout << "Status         : " << curr->data.status << endl;
 }
 
 void tampilAntrean(Node* head, const Queue& q) {
