@@ -187,7 +187,32 @@ void tampilAntrean(Node* head, const Queue& q) {
 }
 
 void tampilRiwayat(Node* head, const Stack& s) {
-    cout << "Belum diimplementasikan (FR09 - Dawi)" << endl;
+     if (isStackEmpty(s)) {
+        cout << "Riwayat masih kosong. Tidak ada riwayat transaksi." << endl;
+        return;
+    }
+
+    cout << "\n=== Riwayat Penyelesaian Laundry ===" << endl;
+
+    for (int i = s.top; i >= 0; i--) {
+        Node* curr = head;
+        while (curr != NULL && curr->data.id != s.data[i]) {
+            curr = curr->next;
+        }
+
+        if (curr == NULL) {
+            cout << "Data transaksi dengan ID " << s.data[i] << " tidak ditemukan." << endl;
+            continue;
+        }
+
+        cout << "Laundry ID     : " << curr->data.id << endl;
+        cout << "Nama Pelanggan : " << curr->data.nama << endl;
+        cout << "Jenis Layanan  : " << curr->data.layanan << endl;
+        cout << "Berat          : " << curr->data.berat << " kg" << endl;
+        cout << "Total Harga    : Rp " << curr->data.totalHarga << endl;
+        cout << "Status         : " << curr->data.status << endl;
+        cout << "-----------------------------" << endl;
+    }
 }
 
 void undoSelesai(Node* head, Queue& q, Stack& s) {
