@@ -160,45 +160,151 @@ void ubahLaundryPending(Node* head) {
     cout << "Total Harga    : Rp " << curr->data.totalHarga << endl;
     cout << "-------------------------------" << endl;
 
-    string inputNama, inputLayanan;
-    double inputBerat, inputHarga;
+    int pilihan;
+    do {
+        cout << "\nPilih data yang ingin diubah:" << endl;
+        cout << "1. Nama Pelanggan" << endl;
+        cout << "2. Jenis Layanan" << endl;
+        cout << "3. Berat" << endl;
+        cout << "4. Harga per Kg" << endl;
+        cout << "5. Ubah semua" << endl;
+        cout << "0. Batal" << endl;
+        cout << "Pilihan: ";
 
-    cout << "Nama Pelanggan baru : ";
-    getline(cin, inputNama);
-
-    cout << "Jenis Layanan baru  : ";
-    getline(cin, inputLayanan);
-
-    while (true) {
-        cout << "Berat (kg) baru     : ";
-        if (cin >> inputBerat && inputBerat > 0) {
+        if (!(cin >> pilihan)) {
+            cout << "Input tidak valid! Masukkan angka." << endl;
+            cin.clear();
             cin.ignore(1000, '\n');
-            break;
+            continue;
         }
-        cout << "Berat harus lebih dari 0!" << endl;
-        cin.clear();
         cin.ignore(1000, '\n');
-    }
 
-    while (true) {
-        cout << "Harga per Kg baru   : ";
-        if (cin >> inputHarga && inputHarga > 0) {
-            cin.ignore(1000, '\n');
-            break;
+        switch (pilihan) {
+            case 1: {
+                string inputNama;
+                cout << "Nama Pelanggan baru : ";
+                getline(cin, inputNama);
+                if (inputNama.empty()) {
+                    cout << "Nama tidak boleh kosong! Perubahan dibatalkan." << endl;
+                } else {
+                    curr->data.nama = inputNama;
+                    cout << "Nama berhasil diubah menjadi: " << inputNama << endl;
+                }
+                break;
+            }
+            case 2: {
+                string inputLayanan;
+                cout << "Jenis Layanan baru  : ";
+                getline(cin, inputLayanan);
+                if (inputLayanan.empty()) {
+                    cout << "Layanan tidak boleh kosong! Perubahan dibatalkan." << endl;
+                } else {
+                    curr->data.layanan = inputLayanan;
+                    cout << "Layanan berhasil diubah menjadi: " << inputLayanan << endl;
+                }
+                break;
+            }
+            case 3: {
+                double inputBerat;
+                while (true) {
+                    cout << "Berat (kg) baru     : ";
+                    if (cin >> inputBerat && inputBerat > 0) {
+                        cin.ignore(1000, '\n');
+                        break;
+                    }
+                    cout << "Berat harus lebih dari 0!" << endl;
+                    cin.clear();
+                    cin.ignore(1000, '\n');
+                }
+                curr->data.berat = inputBerat;
+                curr->data.totalHarga = curr->data.berat * curr->data.hargaPerKg;
+                cout << "Berat berhasil diubah menjadi: " << inputBerat << " kg" << endl;
+                cout << "Total Harga baru: Rp " << curr->data.totalHarga << endl;
+                break;
+            }
+            case 4: {
+                double inputHarga;
+                while (true) {
+                    cout << "Harga per Kg baru   : ";
+                    if (cin >> inputHarga && inputHarga > 0) {
+                        cin.ignore(1000, '\n');
+                        break;
+                    }
+                    cout << "Harga harus lebih dari 0!" << endl;
+                    cin.clear();
+                    cin.ignore(1000, '\n');
+                }
+                curr->data.hargaPerKg = inputHarga;
+                curr->data.totalHarga = curr->data.berat * curr->data.hargaPerKg;
+                cout << "Harga per Kg berhasil diubah menjadi: Rp " << inputHarga << endl;
+                cout << "Total Harga baru: Rp " << curr->data.totalHarga << endl;
+                break;
+            }
+            case 5: {
+                string inputNama, inputLayanan;
+                double inputBerat, inputHarga;
+
+                cout << "Nama Pelanggan baru : ";
+                getline(cin, inputNama);
+                if (inputNama.empty()) {
+                    cout << "Nama tidak boleh kosong! Perubahan dibatalkan." << endl;
+                    break;
+                }
+
+                cout << "Jenis Layanan baru  : ";
+                getline(cin, inputLayanan);
+                if (inputLayanan.empty()) {
+                    cout << "Layanan tidak boleh kosong! Perubahan dibatalkan." << endl;
+                    break;
+                }
+
+                while (true) {
+                    cout << "Berat (kg) baru     : ";
+                    if (cin >> inputBerat && inputBerat > 0) {
+                        cin.ignore(1000, '\n');
+                        break;
+                    }
+                    cout << "Berat harus lebih dari 0!" << endl;
+                    cin.clear();
+                    cin.ignore(1000, '\n');
+                }
+
+                while (true) {
+                    cout << "Harga per Kg baru   : ";
+                    if (cin >> inputHarga && inputHarga > 0) {
+                        cin.ignore(1000, '\n');
+                        break;
+                    }
+                    cout << "Harga harus lebih dari 0!" << endl;
+                    cin.clear();
+                    cin.ignore(1000, '\n');
+                }
+
+                curr->data.nama = inputNama;
+                curr->data.layanan = inputLayanan;
+                curr->data.berat = inputBerat;
+                curr->data.hargaPerKg = inputHarga;
+                curr->data.totalHarga = inputBerat * inputHarga;
+
+                cout << "Semua data berhasil diubah! Total Harga baru: Rp "
+                     << curr->data.totalHarga << endl;
+                break;
+            }
+            case 0:
+                cout << "Perubahan dibatalkan." << endl;
+                break;
+            default:
+                cout << "Pilihan tidak valid! Masukkan 0-5." << endl;
         }
-        cout << "Harga harus lebih dari 0!" << endl;
-        cin.clear();
-        cin.ignore(1000, '\n');
-    }
+    } while (pilihan < 0 || pilihan > 5);
 
-    curr->data.nama = inputNama;
-    curr->data.layanan = inputLayanan;
-    curr->data.berat = inputBerat;
-    curr->data.hargaPerKg = inputHarga;
-    curr->data.totalHarga = inputBerat * inputHarga; 
-
-    cout << "\nTransaksi berhasil diubah! Total Harga baru: Rp "
-         << curr->data.totalHarga << endl;
+    cout << "\nData setelah perubahan:" << endl;
+    cout << "Nama Pelanggan : " << curr->data.nama << endl;
+    cout << "Jenis Layanan  : " << curr->data.layanan << endl;
+    cout << "Berat          : " << curr->data.berat << " kg" << endl;
+    cout << "Harga per Kg   : Rp " << curr->data.hargaPerKg << endl;
+    cout << "Total Harga    : Rp " << curr->data.totalHarga << endl;
+    cout << "Status         : " << curr->data.status << endl;
 }
 
 void hapusLaundryPending(Node*& head) {
