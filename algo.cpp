@@ -18,8 +18,69 @@ struct Node {
     Node* next;
 };
 
+int getLength(Node*& head) {
+    int len = 0;
+    Node* curr = head;
+    while (curr != NULL) {
+        len++;
+        curr = curr->next;
+    }
+    return len;
+}
+
 void urutBeratBubble(Node*& head) {
-    cout << "Belum diimplementasikan (FR11 - Dawi)" << endl;
+    if (head == NULL) {
+        cout << "Data masih kosong. Tidak dapat diurutkan" << endl;
+        return;
+    }
+
+    int len = getLength(head);
+    int itr = 0;
+    int swapped;
+
+    while (itr < len) {
+        Node *traverseNode = head;
+        Node *prevNode = head;
+        swapped = 0;
+
+        while (traverseNode->next != NULL) {
+
+            // Temporary pointer to store the next
+            // pointer of traverseNode
+            Node* ptr = traverseNode->next;
+            if (traverseNode->data.berat > ptr->data.berat) {
+                swapped = 1;
+                if (traverseNode == head) {
+     
+                    // Performing swap operations and
+                    // updating the head of the linked list
+                    traverseNode->next = ptr->next;
+                    ptr->next = traverseNode;
+                    prevNode = ptr;
+                    head = prevNode;
+                }
+                else {
+
+                    // Performing swap operation (trv - ptr - ptr.next) (prevNode - trv - ptr)
+                    traverseNode->next = ptr->next;
+                    ptr->next = traverseNode;
+                    prevNode->next = ptr;
+                    prevNode = ptr;
+                }
+                continue;
+            }
+            prevNode = traverseNode;
+            traverseNode = traverseNode->next;
+        }
+
+        // If no swap occurred, break the loop
+        if (!swapped) {
+            break;
+        }
+        itr++;
+    }
+
+    cout << "Data telah di update. Menu 2 berubah (ASC)" << endl;
 }
 
 void urutHargaSelection(Node*& head) {
