@@ -27,7 +27,16 @@ void urutHargaSelection(Node*& head) {
 }
 
 double hitungBeratSelesai(Node* head) {
-    return 0;
+    if (head == NULL)
+    {
+        return 0;
+    }
+
+    if (head->data.status == "COMPLETED"){
+        return head->data.berat + hitungBeratSelesai(head->next);
+    }
+
+    return hitungBeratSelesai(head->next);
 }
 
 double hitungPendapatanSelesai(Node* head) {
