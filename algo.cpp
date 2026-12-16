@@ -23,7 +23,36 @@ void urutBeratBubble(Node*& head) {
 }
 
 void urutHargaSelection(Node*& head) {
-    cout << "Belum diimplementasikan (FR12 - Banu)" << endl;
+    cout << "\n=== Urutkan Berdasarkan Biaya Total (Ascending) ===" << endl;
+
+    if (head == NULL) {
+        cout << "Data transaksi masih kosong." << endl;
+        return;
+    }
+
+    if (head->next == NULL) {
+        cout << "Hanya ada satu transaksi, tidak perlu diurutkan." << endl;
+        return;
+    }
+
+    for (Node* curr = head; curr != NULL; curr = curr->next) {
+        Node* minNode = curr;
+
+        for (Node* cek = curr->next; cek != NULL; cek = cek->next) {
+            if (cek->data.totalHarga < minNode->data.totalHarga) {
+                minNode = cek;
+            }
+        }
+
+        if (minNode != curr) {
+            Laundry temp = curr->data;
+            curr->data = minNode->data;
+            minNode->data = temp;
+        }
+    }
+
+    cout << "Data berhasil diurutkan berdasarkan biaya total (ascending)." << endl;
+    cout << "Gunakan menu 2 untuk melihat hasil." << endl;
 }
 
 double hitungBeratSelesai(Node* head) {
