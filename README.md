@@ -24,13 +24,13 @@ Pembagian dilakukan secara merata lintas minggu agar seluruh anggota memiliki po
 | **FR05 / 5** | Mencari transaksi laundry berdasarkan ID. | Linked List | **La Ode** | Minggu 1 | `feat/laode-fr05` | Selesai |
 | **FR06 / 6** | Memasukkan transaksi laundry ke antrean (`enqueue` & status jadi `QUEUED`). | Queue | **Banu** | Minggu 1 | `feat/banu-fr03-06` | Selesai |
 | **FR07 / 7** | Memproses transaksi laundry berikutnya hingga selesai (`dequeue`, status `COMPLETED`, `push` Stack). | Queue & Stack | **Mikail** | Minggu 1 | `feat/mikail-fr04-07` | Selesai |
-| **FR08 / 8** | Menampilkan antrean transaksi laundry (FIFO). | Queue | **La Ode** | Minggu 2 | `feat/laode-fr08-10-14` | Belum |
+| **FR08 / 8** | Menampilkan antrean transaksi laundry (FIFO). | Queue | **La Ode** | Minggu 2 | `feat/laode-fr08-10-14` | Sudah |
 | **FR09 / 9** | Menampilkan riwayat penyelesaian (terbaru dahulu / LIFO). | Stack | **Dawi** | Minggu 2 | `feat/dawi-fr09-11` | Sekesai |
-| **FR10 / 10** | Membatalkan penyelesaian terakhir (`pop` Stack & `enqueue` ulang ke Queue). | Stack & Queue | **La Ode** | Minggu 2 | `feat/laode-fr08-10-14` | Belum |
+| **FR10 / 10** | Membatalkan penyelesaian terakhir (`pop` Stack & `enqueue` ulang ke Queue). | Stack & Queue | **La Ode** | Minggu 2 | `feat/laode-fr08-10-14` | Sudah |
 | **FR11 / 11** | Mengurutkan data berdasarkan berat (ascending). | Bubble Sort | **Dawi** | Minggu 2 | `feat/dawi-fr09-11` | Selesai |
 | **FR12 / 12** | Mengurutkan data berdasarkan biaya total (ascending). | Selection Sort | **Banu** | Minggu 2 | `feat/banu-fr12` | Sekesai |
 | **FR13 / 13** | Menghitung total berat laundry selesai. | Recursion | **Mikail** | Minggu 2 | `feat/mikail-fr13` | Selesai |
-| **FR14 / 14** | Menghitung total pendapatan laundry selesai. | Recursion | **La Ode** | Minggu 2 | `feat/laode-fr08-10-14` | Belum |
+| **FR14 / 14** | Menghitung total pendapatan laundry selesai. | Recursion | **La Ode** | Minggu 2 | `feat/laode-fr08-10-14` | Sudah |
 
 ---
 
