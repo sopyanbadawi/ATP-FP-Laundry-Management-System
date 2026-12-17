@@ -130,5 +130,14 @@ double hitungBeratSelesai(Node* head) {
 }
 
 double hitungPendapatanSelesai(Node* head) {
-    return 0;
+    if (head == NULL) {
+        return 0;
+    }
+
+    if (head->data.status == "COMPLETED") {
+        return head->data.totalHarga
+               + hitungPendapatanSelesai(head->next);
+    }
+
+    return hitungPendapatanSelesai(head->next);
 }

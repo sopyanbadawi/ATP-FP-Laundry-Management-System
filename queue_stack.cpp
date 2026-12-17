@@ -92,7 +92,14 @@ bool push(Stack& s, int id) {
 }
 
 bool pop(Stack& s, int& id) {
-    return false;
+    if (isStackEmpty(s)) {
+        return false;
+    }
+
+    id = s.data[s.top];
+    s.top--;
+
+    return true;
 }
 
 void masukAntrean(Node* head, Queue& q) {
@@ -183,7 +190,42 @@ void prosesLaundry(Node* head, Queue& q, Stack& s) {
 }
 
 void tampilAntrean(Node* head, const Queue& q) {
-    cout << "Belum diimplementasikan (FR08 - La Ode)" << endl;
+    cout << "\n=== Antrean Transaksi Laundry ===" << endl;
+
+    if (isQueueEmpty(q)) {
+        cout << "Antrean masih kosong." << endl;
+        return;
+    }
+
+    int no = 1;
+
+    for (int i = 0; i < q.count; i++) {
+        int index = (q.front + i) % MAX;
+        int idCari = q.data[index];
+
+        Node* curr = head;
+
+        while (curr != NULL && curr->data.id != idCari) {
+            curr = curr->next;
+        }
+
+        if (curr == NULL) {
+            cout << "Transaksi ID " << idCari
+                 << " tidak ditemukan." << endl;
+            continue;
+        }
+
+        cout << "\nAntrean ke-" << no << endl;
+        cout << "Laundry ID     : " << curr->data.id << endl;
+        cout << "Nama Pelanggan : " << curr->data.nama << endl;
+        cout << "Jenis Layanan  : " << curr->data.layanan << endl;
+        cout << "Berat          : " << curr->data.berat << " kg" << endl;
+        cout << "Total Harga    : Rp " << curr->data.totalHarga << endl;
+        cout << "Status         : " << curr->data.status << endl;
+        cout << "-----------------------------" << endl;
+
+        no++;
+    }
 }
 
 void tampilRiwayat(Node* head, const Stack& s) {
@@ -216,5 +258,58 @@ void tampilRiwayat(Node* head, const Stack& s) {
 }
 
 void undoSelesai(Node* head, Queue& q, Stack& s) {
-    cout << "Belum diimplementasikan (FR10 - La Ode)" << endl;
+    cout << "\n=== Undo Penyelesaian Terakhir ===" << endl;
+
+    if (isStackEmpty(s)) {
+        cout << "Tidak ada riwayat penyelesaian untuk dibatalkan." << endl;
+        return;
+    }
+
+    if (isQueueFull(q)) {
+        cout << "Antrean penuh. Undo tidak dapat dilakukan." << endl;
+        return;
+    }
+
+    // Ambil ID transaksi paling atas dari Stack
+    int idCari = s.data[s.top];
+
+    // Cari transaksi di Linked List
+    Node* curr = head;
+
+    while (curr != NULL && curr->data.id != idCari) {
+        curr = curr->next;
+    }
+
+    if (curr == NULL) {
+        cout << "Data transaksi dengan ID " << idCari
+             << " tidak ditemukan." << endl;
+        return;
+    }
+
+    if (curr->data.status != "COMPLETED") {
+        cout << "Transaksi tidak berstatus COMPLETED." << endl;
+        return;
+    }
+
+    // Keluarkan transaksi terakhir dari Stack
+    int idUndo;
+
+    if (!pop(s, idUndo)) {
+        cout << "Gagal mengambil riwayat transaksi." << endl;
+        return;
+    }
+
+    // Masukkan kembali transaksi ke Queue
+    if (enqueue(q, idUndo)) {
+        curr->data.status = "QUEUED";
+
+        cout << "Undo berhasil dilakukan!" << endl;
+        cout << "Laundry ID     : " << curr->data.id << endl;
+        cout << "Nama Pelanggan : " << curr->data.nama << endl;
+        cout << "Status baru    : " << curr->data.status << endl;
+    } else {
+        // Pengaman jika enqueue gagal
+        push(s, idUndo);
+        cout << "Gagal mengembalikan transaksi ke antrean." << endl;
+    }
 }
