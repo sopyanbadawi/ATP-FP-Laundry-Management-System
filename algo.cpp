@@ -35,6 +35,12 @@ void urutBeratBubble(Node*& head) {
     }
 
     int len = getLength(head);
+
+    if (len < 2) {
+        cout << "Data masih 1. Tidak dapat mengurutkan." << endl;
+        return;
+    }
+
     int itr = 0;
     int swapped;
 
